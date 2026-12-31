@@ -1,0 +1,73 @@
+#ym-entry-animation {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #f7f8f5;
+  color: #103f35;
+  overflow: hidden;
+}
+
+#ym-entry-animation[open] {
+  display: grid;
+  place-items: center;
+}
+
+#ym-entry-animation::backdrop {
+  background: #f7f8f5;
+}
+
+.ym-entry-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ym-entry-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ym-entry-loading {
+  position: absolute;
+  bottom: 100px;
+  width: 100%;
+  padding: 0 24px;
+  text-align: center;
+  font-size: 16px;
+}
+
+#ym-entry-animation .ym-entry-skip {
+  position: absolute;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid #a6bdb2;
+  border-radius: 999px;
+  background: #fff;
+  color: #103f35;
+  font: 600 14px/1.4 var(--sans, sans-serif);
+  cursor: pointer;
+}
+
+#ym-entry-animation .ym-entry-skip:hover {
+  background: #edf4ef;
+}
+
+#ym-entry-animation .ym-entry-skip:focus-visible {
+  outline: 3px solid #08734e;
+  outline-offset: 4px;
+}
