@@ -6,7 +6,7 @@ if (drawer && drawerTrigger) {
     drawerTrigger.setAttribute('aria-expanded', String(drawer.open));
   };
 
-  drawerTrigger.addEventListener('click', syncDrawerState);
+  drawer.addEventListener('toggle', syncDrawerState);
   drawer.addEventListener('close', syncDrawerState);
 }
 
