@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const seenKey = 'yayasan-msu-entry-seen-v2';
+  const seenKey = 'yayasan-msu-entry-seen-v3';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reducedMotion.matches || typeof HTMLDialogElement === 'undefined') return;
   try {
@@ -76,10 +76,10 @@
   reducedMotion.addEventListener('change', onMotionChange);
   window.addEventListener('hashchange', finish);
 
-  // Keep the supplied 12-second clip intact; 1.2× playback takes 10 seconds.
+  // Keep the supplied clip intact; 1.8× is 50% faster than 1.2× (about 6.7 seconds).
   video.muted = true;
-  video.defaultPlaybackRate = 1.2;
-  video.playbackRate = 1.2;
+  video.defaultPlaybackRate = 1.8;
+  video.playbackRate = 1.8;
   dialog.showModal();
   skip.focus({preventScroll: true});
   try { sessionStorage.setItem(seenKey, '1'); } catch (_) {}
