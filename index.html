@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Yayasan MSU V2.9 | Prototype. Edit sections by ID. See styles.css and app.js in the source package. -->
 <html lang="en">
   <head>
     <meta charset="utf-8">
@@ -146,7 +145,7 @@ blockquote{border-left:3px solid var(--gold);padding-left:20px}
 .ym-trustee-card{display:flex;align-items:center;gap:7%;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .ym-trustee-portrait,.ym-logo-placeholder,.ym-partner-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--tint);color:var(--muted)}
 .ym-trustee-portrait{min-height:270px;width:35%;flex:none}
-.ym-trustee-portrait img{height:240px;margin-top:auto}
+.ym-trustee-portrait img{width:auto;height:240px;max-width:100%;object-fit:contain;object-position:center bottom;aspect-ratio:552/600;flex:none;margin-top:auto}
 .ym-trustee-copy{padding:24px 28px 24px 0}
 .ym-trustee-copy h3{font:normal 32px/1.2 var(--serif)}
 .ym-trustee-controls,.ym-project-controls{justify-content:center;gap:16px;margin-top:24px}
@@ -356,7 +355,6 @@ noscript p{padding:15px;text-align:center;background:var(--tint)}
   .choice{grid-template-columns:1fr 1fr}
   .ym-trustee-dot,.ym-trustee-arrow{width:33px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{
   header,.ym-site-footer,.shortcuts,.button,.letter summary,.skip{display:none!important}
   body{background:white;padding:0;font-size:11pt}
@@ -369,7 +367,6 @@ noscript p{padding:15px;text-align:center;background:var(--tint)}
 
 
 
-/* V1 interaction system, adapted to V2 tokens. No layout or content changes. */
 :root{--ui-fast:120ms;--ui-motion:160ms;--ui-ease:cubic-bezier(.2,.75,.25,1)}
 :is(a,button,summary,input,select,textarea){-webkit-tap-highlight-color:rgb(0 108 83 / .12)}
 :is(.button,button,.choice label,.methods label){transition:background-color var(--ui-fast) ease,color var(--ui-fast) ease,border-color var(--ui-fast) ease,box-shadow var(--ui-motion) var(--ui-ease),transform var(--ui-fast) var(--ui-ease)}
@@ -573,7 +570,6 @@ html.web-version .view-mode-toggle{display:inline-flex}
   .chapter-inner{padding-block:20px}
 }
 
-/* V2.7 | Reference-style two-weight wordmark. Font licence in assets. */
 @font-face{
   font-family:Montserrat;
   font-weight:100 900;
@@ -641,7 +637,6 @@ html.web-version .view-mode-toggle{display:inline-flex}
   .head>.button{padding-inline:7px}
 }
 
-/* V2.8 | Direct navigation. The programme sections share one page. */
 #programmes .chapter-inner,#programmes2 .chapter-inner{min-height:0}
 #programmes .chapter-inner{padding-bottom:0}
 #programmes .tiles{margin-bottom:0}
@@ -771,13 +766,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media screen and (max-device-width:780px) {
   html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
-</style>
-<style>
-.ym-trustee-portrait img{width:auto;height:240px;max-width:100%;object-fit:contain;object-position:center bottom;flex:none;margin-top:auto}
-@media(max-width:760px){.ym-trustee-portrait img{height:184px}}
-</style>
-<style>
-.ym-trustee-portrait img{width:auto!important;max-width:100%;object-fit:contain!important;object-position:center bottom;aspect-ratio:552/600;}
 </style>
 <link rel="stylesheet" href="interactions.css?v=d72a673">
 <link rel="stylesheet" href="entry-animation.css?v=3">
@@ -2278,7 +2266,7 @@ for (const image of document.querySelectorAll('img[data-repeat]')) {
 }
 </script>
 <script>
-/* Yayasan MSU V2.9 • no payment integration. Local mock only by explicit opt-in. */
+/* No payment integration; local mock mode requires explicit opt-in. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
