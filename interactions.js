@@ -10,6 +10,23 @@ if (drawer && drawerTrigger) {
   drawer.addEventListener('close', syncDrawerState);
 }
 
+const viewModeToggle = document.getElementById('view-mode-toggle');
+const viewportMeta = document.querySelector('meta[name="viewport"]');
+
+if (viewModeToggle && viewportMeta) {
+  const mobileViewport = viewportMeta.content;
+  const desktopViewport = 'width=1440, minimum-scale=0.1, viewport-fit=cover';
+
+  viewModeToggle.addEventListener('click', () => {
+    const desktopMode = viewModeToggle.getAttribute('aria-pressed') !== 'true';
+    document.documentElement.classList.toggle('web-version', desktopMode);
+    viewportMeta.content = desktopMode ? desktopViewport : mobileViewport;
+    viewModeToggle.setAttribute('aria-pressed', String(desktopMode));
+    viewModeToggle.setAttribute('aria-label', `Switch to ${desktopMode ? 'mobile' : 'web'} version`);
+    viewModeToggle.textContent = desktopMode ? 'Mobile' : 'Web';
+  });
+}
+
 function connectFilter({ input, select, cards, status, singular, plural }) {
   if (!input || !cards.length || !status) return;
 

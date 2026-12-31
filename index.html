@@ -407,7 +407,9 @@ noscript p{padding:15px;text-align:center;background:var(--tint)}
 :is(.button:not(:disabled),.ym-trustee-arrow,.ym-trustee-dot,.ym-project-controls button,.ym-project-tabs button,.choice button,.years button,.share-row button):active{transform:translateY(1px) scale(.985);transition-duration:60ms}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.desktop>a::after,.desktop summary::after,.head .menu summary::after{transition:none!important}:is(.button,.ym-trustee-arrow,.ym-trustee-dot,.ym-project-controls button,.ym-project-tabs button,.choice button,.years button,.share-row button,.fund-action-arrow,.ym-symbol,.shortcuts svg):is(:hover,:active),.fund-card:hover .ym-symbol,.card-copy .button:hover .fund-action-arrow,.shortcuts a:hover svg{transform:none!important}}
 /* 08 / Mobile navigation, focus and touch controls */
-.mobile-index,.index-quick{display:none}
+.mobile-index,.index-quick,.view-mode-toggle{display:none}
+.view-mode-toggle{align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 6px;border:1px solid var(--line);border-radius:8px;font-size:13px;line-height:1.2;white-space:nowrap}
+html.web-version .view-mode-toggle{display:inline-flex}
 .index-quick a,.source-links a,.giving-actions a,.ym-social-link,.share-row button,.ym-project-controls button,.ym-trustee-controls button,.years button,#close-index{min-height:44px}
 .ym-trustee-controls button,#close-index{min-width:44px}
 .ym-trustee-controls button{width:44px;height:44px}
@@ -436,6 +438,7 @@ noscript p{padding:15px;text-align:center;background:var(--tint)}
   .index-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 }
 @media(max-width:780px){
+  .js .view-mode-toggle{display:inline-flex}
   :root{--safe-bottom:env(safe-area-inset-bottom,0px)}
   .ym-site-footer{padding-bottom:calc(23px + var(--safe-bottom))}
   html{scroll-padding-block:112px 16px}
@@ -618,22 +621,22 @@ noscript p{padding:15px;text-align:center;background:var(--tint)}
   .brand img{width:100px}
   .brand-quote{font-size:13.5px;padding-left:10px}
 }
+@media(max-width:480px){
+  .brand-quote{display:none}
+}
 @media(max-width:440px){
   .head{gap:6px;padding-inline:10px}
   .brand img{width:93px}
-  .brand-quote{font-size:13px;padding-left:8px}
   .head>.button{padding-inline:9px}
   .donate-suffix{display:none}
 }
 @media(max-width:379px){
-  .head{gap:4px;padding-inline:7px}
+  .head{gap:4px;padding-inline:6px}
   .brand img{width:84px}
-  .brand-quote{font-size:12px;padding-left:7px}
   .head>.button{padding-inline:8px}
 }
 @media(max-width:345px){
   .brand img{width:73px}
-  .brand-quote{font-size:11px;padding-left:5px}
   .head{padding-inline:5px}
   .head>.button{padding-inline:7px}
 }
@@ -764,12 +767,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 */
 
 
-/* V2.21: PC layout on phones, as requested. The viewport fits the original
-   1440px desktop layout; pinch zoom remains enabled. Avoid stretching sections
-   to a phone's scaled-up CSS viewport height. Desktop styles are unchanged. */
+/* Keep mobile text sizing consistent without overriding responsive section heights. */
 @media screen and (max-device-width:780px) {
   html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  .chapter-inner {min-height:735px}
 }
 </style>
 <style>
@@ -808,6 +808,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <a href="#new-partners">Become a Collaborator</a>
         </nav>
         <button class="mobile-index" id="mobile-menu" aria-label="Explore" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chapter-index"><span>Explore</span> <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8"><path d="M1 4h18M1 10h18M1 16h18"/></svg></button>
+        <button class="view-mode-toggle" id="view-mode-toggle" type="button" aria-label="Switch to web version" aria-pressed="false">Web</button>
         <details class="menu">
           <summary>Explore ☰</summary>
           <nav aria-label="All sections">
@@ -2681,7 +2682,7 @@ for (const image of document.querySelectorAll('img[data-repeat]')) {
 })();
 
 </script>
-<script type="module" src="interactions.js"></script>
-<script type="module" src="entry-animation.js?v=6"></script>
+<script type="module" src="interactions.js?v=2"></script>
+<script type="module" src="entry-animation.js?v=7"></script>
   </body>
 </html>

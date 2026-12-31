@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const seenKey = 'yayasan-msu-entry-seen-v6';
+  const seenKey = 'yayasan-msu-entry-seen-v7';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (typeof HTMLDialogElement === 'undefined') return;
   let activeDialog = null;
@@ -29,6 +29,10 @@
     let startupTimer;
     let maximumTimer;
     let exitTimer;
+
+    function markSeen() {
+      try { sessionStorage.setItem(seenKey, '1'); } catch (_) {}
+    }
   
     function removeIntro() {
       if (!dialog.isConnected) return;
@@ -61,9 +65,13 @@
       if (event.matches) finish();
     }
   
-    skip.addEventListener('click', finish);
+    skip.addEventListener('click', () => {
+      markSeen();
+      finish();
+    });
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
+      markSeen();
       finish();
     });
     video.addEventListener('ended', finish);
@@ -71,6 +79,7 @@
     video.querySelector('source').addEventListener('error', finish);
     video.addEventListener('playing', () => {
       clearTimeout(startupTimer);
+      markSeen();
       loading.hidden = true;
     });
     reducedMotion.addEventListener('change', onMotionChange);
@@ -81,7 +90,6 @@
     video.playbackRate = 2.181818;
     dialog.showModal();
     skip.focus({preventScroll: true});
-    try { sessionStorage.setItem(seenKey, '1'); } catch (_) {}
     // Slow connections or failed playback must never block the website.
     startupTimer = setTimeout(finish, 6000);
     maximumTimer = setTimeout(finish, 18000);
