@@ -17,13 +17,15 @@
           <source src="yayasan-entry.mp4" type="video/mp4">
         </video>
         <p class="ym-entry-loading" role="status">Welcome to Yayasan MSU</p>
+        <button type="button" class="ym-entry-play" hidden>Play animation</button>
       </div>
       <button type="button" class="ym-entry-skip" autofocus>Skip animation <span aria-hidden="true">→</span></button>
     `;
     document.body.append(dialog);
     activeDialog = dialog;
     const video = dialog.querySelector('video');
-    const skip = dialog.querySelector('button');
+    const skip = dialog.querySelector('.ym-entry-skip');
+    const play = dialog.querySelector('.ym-entry-play');
     const loading = dialog.querySelector('.ym-entry-loading');
     let finished = false;
     let startupTimer;
@@ -64,10 +66,30 @@
     function onMotionChange(event) {
       if (event.matches) finish();
     }
+
+    function showPlaybackFallback() {
+      if (!dialog.isConnected || finished) return;
+      clearTimeout(startupTimer);
+      loading.textContent = 'Tap Play animation to watch the welcome.';
+      play.hidden = false;
+    }
+
+    function requestPlayback() {
+      play.hidden = true;
+      try {
+        video.play().catch(showPlaybackFallback);
+      } catch (_) {
+        showPlaybackFallback();
+      }
+    }
   
     skip.addEventListener('click', () => {
       markSeen();
       finish();
+    });
+    play.addEventListener('click', () => {
+      startupTimer = setTimeout(finish, 6000);
+      requestPlayback();
     });
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
@@ -81,6 +103,7 @@
       clearTimeout(startupTimer);
       markSeen();
       loading.hidden = true;
+      play.hidden = true;
     });
     reducedMotion.addEventListener('change', onMotionChange);
   
@@ -93,7 +116,7 @@
     // Slow connections or failed playback must never block the website.
     startupTimer = setTimeout(finish, 6000);
     maximumTimer = setTimeout(finish, 18000);
-    video.play().catch(finish);
+    requestPlayback();
   
   }
 
