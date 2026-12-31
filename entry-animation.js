@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const seenKey = 'yayasan-msu-entry-seen-v5';
+  const seenKey = 'yayasan-msu-entry-seen-v6';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (typeof HTMLDialogElement === 'undefined') return;
   let activeDialog = null;
@@ -75,10 +75,10 @@
     });
     reducedMotion.addEventListener('change', onMotionChange);
   
-    // Play the complete 12-second clip at 2.4× speed for a five-second animation.
+    // Play the complete 12-second clip at 2.181818× speed for a 5.5-second animation.
     video.muted = true;
-    video.defaultPlaybackRate = 2.4;
-    video.playbackRate = 2.4;
+    video.defaultPlaybackRate = 2.181818;
+    video.playbackRate = 2.181818;
     dialog.showModal();
     skip.focus({preventScroll: true});
     try { sessionStorage.setItem(seenKey, '1'); } catch (_) {}
