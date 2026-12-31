@@ -104,8 +104,8 @@
     event.preventDefault();
     event.stopPropagation();
     if (location.hash !== '#home') location.hash = '#home';
-    // Let the existing page router finish before moving focus into the intro.
-    setTimeout(playIntro, 0);
+    // Keep playback in the logo click's user gesture for mobile autoplay policies.
+    playIntro();
   });
 
   let seen = false;
