@@ -12,7 +12,39 @@
 
 .js .news-filter {
   grid-template-columns: minmax(0, 1fr) minmax(130px, 180px);
-  align-items: end;
+  grid-template-areas:
+    "search-label year-label"
+    "search-field year-field"
+    "status status";
+  align-items: start;
+}
+
+.news-filter label[for="news-search"] {
+  grid-area: search-label;
+}
+
+.news-filter label[for="news-year"] {
+  grid-area: year-label;
+}
+
+.news-filter #news-search {
+  grid-area: search-field;
+}
+
+.news-filter #news-year {
+  grid-area: year-field;
+}
+
+.news-filter #news-search,
+.news-filter #news-year {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  margin: 0;
+}
+
+.news-filter .filter-status {
+  grid-area: status;
 }
 
 .interaction-filter label {
@@ -70,6 +102,15 @@
   .js .interaction-filter,
   .js .news-filter {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .js .news-filter {
+    grid-template-areas:
+      "search-label"
+      "search-field"
+      "year-label"
+      "year-field"
+      "status";
   }
 
   #chapter-index {
