@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const seenKey = 'yayasan-msu-entry-seen-v1';
+  const seenKey = 'yayasan-msu-entry-seen-v2';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reducedMotion.matches || typeof HTMLDialogElement === 'undefined') return;
   try {
@@ -29,6 +29,14 @@
   let finished = false;
   let startupTimer;
   let maximumTimer;
+  let exitTimer;
+
+  function removeIntro() {
+    clearTimeout(exitTimer);
+    if (dialog.open) dialog.close();
+    dialog.remove();
+    document.querySelector('main > .chapter.active')?.focus({preventScroll: true});
+  }
 
   function finish() {
     if (finished) return;
@@ -36,11 +44,17 @@
     clearTimeout(startupTimer);
     clearTimeout(maximumTimer);
     video.pause();
-    if (dialog.open) dialog.close();
-    dialog.remove();
     reducedMotion.removeEventListener('change', onMotionChange);
     window.removeEventListener('hashchange', finish);
-    document.querySelector('main > .chapter.active')?.focus({preventScroll: true});
+    if (reducedMotion.matches) {
+      removeIntro();
+      return;
+    }
+    dialog.addEventListener('transitionend', event => {
+      if (event.target === dialog && event.propertyName === 'opacity') removeIntro();
+    }, {once: true});
+    dialog.classList.add('is-leaving');
+    exitTimer = setTimeout(removeIntro, 850);
   }
 
   function onMotionChange(event) {
